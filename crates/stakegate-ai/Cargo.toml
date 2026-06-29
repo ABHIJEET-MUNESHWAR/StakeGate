@@ -1,0 +1,26 @@
+[package]
+name = "stakegate-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "StakeGate generative-AI yield/SLA advisor: a deterministic heuristic with an optional LLM backend that gracefully degrades."
+
+[dependencies]
+stakegate-types = { workspace = true }
+stakegate-resilience = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, optional = true }
+
+[features]
+default = []
+llm = ["dep:reqwest"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }

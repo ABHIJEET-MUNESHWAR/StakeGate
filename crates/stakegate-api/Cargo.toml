@@ -1,0 +1,22 @@
+[package]
+name = "stakegate-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "StakeGate GraphQL API: queries, mutations, and a live event subscription over async-graphql."
+
+[dependencies]
+stakegate-types = { workspace = true }
+stakegate-core = { workspace = true }
+stakegate-ai = { workspace = true }
+async-graphql = { workspace = true }
+futures = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+stakegate-infra = { workspace = true }

@@ -1,0 +1,26 @@
+[package]
+name = "stakegate-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "StakeGate domain core: multi-chain staking engine, deterministic reward accounting, SLA jailing, ports, and the event-sourced CQRS write model."
+
+[dependencies]
+stakegate-types = { workspace = true }
+stakegate-resilience = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+metrics = { workspace = true }
+rayon = { workspace = true }
+mockall = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "test-util"] }
+proptest = { workspace = true }

@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "StakeGate",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }],
+  "item": [
+    {
+      "name": "registerValidator",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation { registerValidator(label: \\\"eth-1\\\", chain: \\\"ethereum\\\", commissionBps: 500) { id chain commission status } }\"}" }
+      }
+    },
+    {
+      "name": "delegate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation { delegate(validator: \\\"VALIDATOR_ID\\\", delegator: \\\"alice\\\", amount: \\\"365000\\\") { id amount } }\"}" }
+      }
+    },
+    {
+      "name": "distributeRewards",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation { distributeRewards(validator: \\\"VALIDATOR_ID\\\", epoch: 1, uptimeBps: 9900) { epoch gross commission net } }\"}" }
+      }
+    },
+    {
+      "name": "undelegate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"mutation { undelegate(delegation: \\\"DELEGATION_ID\\\", amount: \\\"1000\\\") { id amount } }\"}" }
+      }
+    },
+    {
+      "name": "validators",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ validators { id label chain commission uptime totalStake status } }\"}" }
+      }
+    },
+    {
+      "name": "stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ stats { validators delegations totalStake rewards jailed } apiVersion }\"}" }
+      }
+    },
+    {
+      "name": "advise",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": { "mode": "raw", "raw": "{\"query\":\"{ advise(aprBps: 600, commissionBps: 300, uptimeBps: 9900) { band netAprBps summary action } }\"}" }
+      }
+    },
+    {
+      "name": "health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" }
+    },
+    {
+      "name": "metrics",
+      "request": { "method": "GET", "url": "{{baseUrl}}/metrics" }
+    }
+  ]
+}

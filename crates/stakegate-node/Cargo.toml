@@ -1,0 +1,50 @@
+[package]
+name = "stakegate-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "StakeGate composition root: CLI, axum GraphQL server, telemetry, and a deterministic staking demo."
+default-run = "stakegate"
+
+[[bin]]
+name = "stakegate"
+path = "src/main.rs"
+
+[[bench]]
+name = "reward_bench"
+harness = false
+
+[dependencies]
+stakegate-types = { workspace = true }
+stakegate-resilience = { workspace = true }
+stakegate-core = { workspace = true }
+stakegate-ai = { workspace = true }
+stakegate-infra = { workspace = true }
+stakegate-api = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+clap = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+futures = { workspace = true }
+
+[features]
+default = []
+llm = ["stakegate-ai/llm"]
+postgres = ["stakegate-infra/postgres"]
+
+[dev-dependencies]
+criterion = { workspace = true }
+tower = { workspace = true }
+serde_json = { workspace = true }
